@@ -54,6 +54,16 @@
 
 ## 快速开始
 
+烧录前可以先用 `./backup_firmware.sh` 备份板子的原厂固件（整片 16MB）。
+
+### 浏览器在线烧录
+
+1. 用 USB 数据线将微雪 ESP32-S3-ePaper-3.97 连接到电脑。
+2. 用桌面版 Chrome 或 Edge 打开[微雪固件社区的墨词项目页](https://hub.waveshare.net/projects/WS-YD87HTJV)，选择 `ESP32-S3-ePaper-3.97`。
+3. 点击「网页直接烧录」，按提示选择开发板的串口并完成烧录。
+
+连接失败时，可以按住 BOOT 键重新上电，进入下载模式后重试。
+
 ### 不会编程？让 AI 帮你
 
 用一个**能在电脑上执行命令**的 AI 编程工具（Claude Code 等，也叫 Agent），把这个仓库地址发给它，说「帮我把这个项目烧录到插在电脑上的微雪 ESP32-S3-ePaper-3.97 板子上」。编译、烧录、看日志它都能自己完成。
@@ -65,13 +75,14 @@
    ```bash
    pio run -t upload
    ```
-3. 准备 TF 卡：格式化为 FAT32，把 `sample_sdcard/spell` 整个文件夹拷到卡的根目录，插回板子开机。
-4. 串口日志（可选）：
+3. 串口日志（可选）：
    ```bash
    pio device monitor -b 115200
    ```
 
-烧录前可以先用 `./backup_firmware.sh` 备份板子的原厂固件（整片 16MB）。
+### 准备 TF 卡
+
+烧录完成后，把 `sample_sdcard/spell` 整个文件夹拷到 FAT32 格式 TF 卡的根目录，再插卡开机。也可以从墨词项目页下载 `inkwords-sample-sdcard.zip` 附件，解压后拷贝其中的 `spell` 文件夹。
 
 ## TF 卡与词库格式
 
